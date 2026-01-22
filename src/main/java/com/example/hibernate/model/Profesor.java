@@ -7,6 +7,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 
@@ -19,6 +21,8 @@ public class Profesor implements java.io.Serializable {
     private String nombre;
     private String ape1;
     private String ape2;
+
+    private Ciclo ciclo;
   
     public Profesor() {
     }
@@ -72,6 +76,16 @@ public class Profesor implements java.io.Serializable {
     @Override
     public String toString() {
         return "Profesor [id=" + id + ", nombre=" + nombre + ", ape1=" + ape1 + ", ape2=" + ape2 + "]";
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "idCiclo", nullable = false)
+    public Ciclo getCiclo() {
+        return ciclo;
+    }
+
+    public void setCiclo(Ciclo ciclo) {
+        this.ciclo = ciclo;
     }
 
    
